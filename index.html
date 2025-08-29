@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Hub - مركز الرياضة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --accent-color: #e74c3c;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --text-color: #333;
+            --background-color: #f9f9f9;
+            --card-bg: white;
+            --header-bg: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            --filter-bg: white;
+            --sport-bg: var(--light-color);
+            --exercise-bg: white;
+            --shadow-color: rgba(0,0,0,0.1);
+        }
+
+        .dark-mode {
+            --text-color: #ecf0f1;
+            --background-color: #1a1a2e;
+            --card-bg: #2c3e50;
+            --header-bg: linear-gradient(135deg, #16222a, #1a1a2e);
+            --filter-bg: #2c3e50;
+            --sport-bg: #34495e;
+            --exercise-bg: #2c3e50;
+            --shadow-color: rgba(0,0,0,0.3);
+            --light-color: #34495e;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        /* دعم اتجاه النص */
+        body[dir="rtl"] {
+            text-align: right;
+        }
+        
+        body[dir="ltr"] {
+            text-align: left;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--header-bg);
+            color: white;
+            padding: 1rem;
+            box-shadow: 0 2px 10px var(--shadow-color);
+            position: relative;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-inline-end: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .language-selector {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .lang-btn:hover, .lang-btn.active {
+            background: var(--secondary-color);
+        }
+        
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 30px;
+            border-radius: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 0 5px;
+            position: relative;
+        }
+        
+        .dark-mode-toggle::before {
+            content: '☀️';
+            position: absolute;
+            left: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .dark-mode .dark-mode-toggle::before {
+            content: '🌙';
+            left: 25px;
+        }
+        
+        .toggle-thumb {
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            transform: translateX(0);
+        }
+        
+        .dark-mode .toggle-thumb {
+            transform: translateX(20px);
+        }
+        
+        /* Sports Navigation */
+        .sports-nav {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px var(--shadow-color);
+        }
+        
+        .sports-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .sport-item {
+            background: var(--sport-bg);
+            padding: 12px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            user-select: none;
+        }
+        
+        .sport-item:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .sport-item.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        /* Main Content */
+    
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 20px;
+        }
+        
+        /* Filters Sidebar */
+        .filters-sidebar {
+            background: var(--filter-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px var(--shadow-color);
+        }
+        
+        .filter-group {
+            margin-bottom: 20px;
+        }
+        
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+        
+        .filter-option:hover {
+            background: var(--light-color);
+        }
+        
+        .filter-option.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* Exercises Grid */
+        .exercises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .exercise-card {
+            background: var(--exercise-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px var(--shadow-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .exercise-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .exercise-image {
+            width: 100%;
+            height: 180px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+        }
+        
+        .exercise-info {
+            padding: 15px;
+        }
+        
+        .exercise-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+        
+        .exercise-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .exercise-description {
+            margin-top: 10px;
+            color: var(--text-color);
+        }
+        
+        .exercise-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        
+        .exercise-tag {
+            background: var(--light-color);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sports-list {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .header-controls {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .exercises-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* إخفاء الفلتر عند اختيار رياضة محددة */
+        .filters-hidden .filters-sidebar {
+            display: none;
+        }
+        
+        .filters-hidden .exercises-container {
+            grid-column: 1 / -1;
+        }
+
+    </style>
+
+</head>
+<body dir="rtl">
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fa-solid fa-dumbbell"></i>
+                    <span data-lang="ar">مركز الرياضة</span>
+                    <span data-lang="en" style="display: none;">Sports Hub</span>
+                    <span data-lang="fr" style="display: none;">Hub Sportif</span>
+                </div>
+                <div class="header-controls">
+                    <div class="language-selector">
+                        <button class="lang-btn active" data-lang="ar">العربية</button>
+                        <button class="lang-btn" data-lang="en">English</button>
+                        <button class="lang-btn" data-lang="fr">Français</button>
+                    </div>
+                    <button class="dark-mode-toggle" aria-label="تبديل الوضع الليلي">
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="sports-nav">
+            <div class="sports-list">
+                <!-- زر "الكل" -->
+                <div class="sport-item active" data-sport="all" role="button" tabindex="0" aria-pressed="true">
+                    <i class="fa-solid fa-globe"></i>
+                    <span data-lang="ar">الكل</span>
+                    <span data-lang="en" style="display: none;">All</span>
+                    <span data-lang="fr" style="display: none;">Tous</span>
+                </div>
+                <div class="sport-item" data-sport="bodybuilding" role="button" tabindex="0" aria-pressed="false">
+                    <i class="fa-solid fa-dumbbell"></i>
+                    <span data-lang="ar">كمال الأجسام</span>
+                    <span data-lang="en" style="display: none;">Bodybuilding</span>
+                    <span data-lang="fr" style="display: none;">Musculation</span>
+                </div>
+                <div class="sport-item" data-sport="fitness" role="button" tabindex="0" aria-pressed="false">
+                    <i class="fa-solid fa-person-running"></i>
+                    <span data-lang="ar">اللياقة البدنية</span>
+                    <span data-lang="en" style="display: none;">Fitness</span>
+                    <span data-lang="fr" style="display: none;">Fitness</span>
+                </div>
+                <div class="sport-item" data-sport="cardio" role="button" tabindex="0" aria-pressed="false">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <span data-lang="ar">تمارين الكارديو</span>
+                    <span data-lang="en" style="display: none;">Cardio</span>
+                    <span data-lang="fr" style="display: none;">Cardio</span>
+                </div>
+                <div class="sport-item" data-sport="running" role="button" tabindex="0" aria-pressed="false">
+                    <i class="fa-solid fa-person-running"></i>
+                    <span data-lang="ar">الجري</span>
+                    <span data-lang="en" style="display: none;">Running</span>
+                    <span data-lang="fr" style="display: none;">Course</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="filters-sidebar">
+                <div class="filter-group">
+                    <div class="filter-title">
+                        <i class="fa-solid fa-dumbbell"></i>
+                        <span data-lang="ar">العضلات المستهدفة</span>
+                        <span data-lang="en" style="display: none;">Target Muscles</span>
+                        <span data-lang="fr" style="display: none;">Muscles Ciblés</span>
+                    </div>
+                    <div class="filter-options">
+                        <div class="filter-option active" data-muscle="all" role="button" tabindex="0" aria-pressed="true">
+                            <span data-lang="ar">الكل</span>
+                            <span data-lang="en" style="display: none;">All</span>
+                            <span data-lang="fr" style="display: none;">Tous</span>
+                        </div>
+                        <div class="filter-option" data-muscle="chest" role="button" tabindex="0" aria-pressed="false">
+                            <span data-lang="ar">الصدر</span>
+                            <span data-lang="en" style="display: none;">Chest</span>
+                            <span data-lang="fr" style="display: none;">Poitrine</span>
+                        </div>
+                        <div class="filter-option" data-muscle="back" role="button" tabindex="0" aria-pressed="false">
+                            <span data-lang="ar">الظهر</span>
+                            <span data-lang="en" style="display: none;">Back</span>
+                            <span data-lang="fr" style="display: none;">Dos</span>
+                        </div>
+                        <div class="filter-option" data-muscle="shoulders" role="button" tabindex="0" aria-pressed="false">
+                            <span data-lang="ar">الأكتاف</span>
+                            <span data-lang="en" style="display: none;">Shoulders</span>
+                            <span data-lang="fr" style="display: none;">Épaules</span>
+                        </div>
+                        <div class="filter-option" data-muscle="arms" role="button" tabindex="0" aria-pressed="false">
+                            <span data-lang="ar">الذراعين</span>
+                            <span data-lang="en" style="display: none;">Arms</span>
+                            <span data-lang="fr" style="display: none;">Bras</span>
+                        </div>
+                        <div class="filter-option" data-muscle="legs" role="button" tabindex="0" aria-pressed="false">
+                            <span data-lang="ar">الأرجل</span>
+                            <span data-lang="en" style="display: none;">Legs</span>
+                            <span data-lang="fr" style="display: none;">Jambes</span>
+                        </div>
+                        <div class="filter-option" data-muscle="abs" role="button" tabindex="0" aria-pressed="false">
+                            <span data-lang="ar">البطن</span>
+                            <span data-lang="en" style="display: none;">Abs</span>
+                            <span data-lang="fr" style="display: none;">Abdos</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <div class="filter-title">
+                        <i class="fa-solid fa-signal"></i>
+                        <span data-lang="ar">مستوى الصعوبة</span>
+                        <span data-lang="en" style="display: none;">Difficulty Level</span>
+                        <span data-lang="fr" style="display: none;">Niveau de Difficulté</span>
+                    </div>
+                    <div class="filter-options">
+                        <div class="filter-option active" data-level="all" role="button" tabindex="0" aria-pressed="true">
+                            <span data-lang="ar">الكل</span>
+                            <span data-lang="en" style="display: none;">All</span>
+                            <span data-lang="fr" style="display: none;">Tous</span>
+                        </div>
+                        <div class="filter-option" data-level="beginner" role="button" tabindex="0" aria-pressed="false">
+                            <span data-lang="ar">مبتدئ</span>
+                            <span data-lang="en" style="display: none;">Beginner</span>
+                            <span data-lang="fr" style="display: none;">Débutant</span>
+                        </div>
+                        <div class="filter-option" data-level="intermediate" role="button" tabindex="0" aria-pressed="false">
+                            <span data-lang="ar">متوسط</span>
+                            <span data-lang="en" style="display: none;">Intermediate</span>
+                            <span data-lang="fr" style="display: none;">Intermédiaire</span>
+                        </div>
+                        <div class="filter-option" data-level="advanced" role="button" tabindex="0" aria-pressed="false">
+                            <span data-lang="ar">متقدم</span>
+                            <span data-lang="en" style="display: none;">Advanced</span>
+                            <span data-lang="fr" style="display: none;">Avancé</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercises-container">
+                <div class="exercises-grid">
+                    <!-- تمارين اللياقة البدنية -->
+<div class="exercise-card" data-sport="fitness" data-muscle="abs" data-level="beginner">
+    <div class="exercise-image">صورة تمرين البلانك</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">البلانك (Plank)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">Plank</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Gainage</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">مبتدئ</span>
+            <span data-lang="en" style="display: none;">Beginner</span>
+            <span data-lang="fr" style="display: none;">Débutant</span>
+            <span data-lang="ar">سجادة تمرين</span>
+            <span data-lang="en" style="display: none;">Exercise mat</span>
+            <span data-lang="fr" style="display: none;">Tapis d'exercice</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">
+            <strong>الوصف:</strong> تمرين ثبات لتقوية عضلات البطن والجذع.<br>
+            <strong>كيفية الأداء:</strong> استلقِ على بطنك، ثم ارتفع على ساعديك وأصابع قدميك، حافظ على استقامة جسمك.<br>
+            <strong>الفوائد:</strong> يقوي عضلات البطن والظهر، يحسن التوازن، يحسن وضعية الجسم.<br>
+            <strong>المدة:</strong> ابدأ بـ 20-30 ثانية وزد المدة تدريجياً.
+        </p>
+        <p class="exercise-description" data-lang="en" style="display: none;">
+            <strong>Description:</strong> Stability exercise to strengthen core and abdominal muscles.<br>
+            <strong>How to perform:</strong> Lie on your stomach, then rise up on your forearms and toes, keeping your body straight.<br>
+            <strong>Benefits:</strong> Strengthens abdominal and back muscles, improves balance, enhances posture.<br>
+            <strong>Duration:</strong> Start with 20-30 seconds and gradually increase.
+        </p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">
+            <strong>Description:</strong> Exercice de stabilité pour renforcer les muscles du tronc et abdominaux.<br>
+            <strong>Comment effectuer:</strong> Allongez-vous sur le ventre, puis soulevez-vous sur vos avant-bras et orteils, en gardant le corps droit.<br>
+            <strong>Avantages:</strong> Renforce les muscles abdominaux et dorsaux, améliore l'équilibre, améliore la posture.<br>
+            <strong>Durée:</strong> Commencez par 20-30 secondes et augmentez progressivement.
+        </p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">لياقة</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Fitness</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Fitness</span>
+            <span class="exercise-tag" data-lang="ar">بطن</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Abs</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Abdos</span>
+        </div>
+    </div>
+</div>
+
+<div class="exercise-card" data-sport="fitness" data-muscle="abs" data-level="beginner">
+    <div class="exercise-image">صورة تمرين الطحن</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">الطحن (Crunches)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">Crunches</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Abdominaux</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">مبتدئ</span>
+            <span data-lang="en" style="display: none;">Beginner</span>
+            <span data-lang="fr" style="display: none;">Débutant</span>
+            <span data-lang="ar">سجادة تمرين</span>
+            <span data-lang="en" style="display: none;">Exercise mat</span>
+            <span data-lang="fr" style="display: none;">Tapis d'exercice</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">
+            <strong>الوصف:</strong> تمرين فعال لعزل وتقوية عضلات البطن العلوية.<br>
+            <strong>كيفية الأداء:</strong> استلقِ على ظهرك مع ثني الركبتين، ضع يديك behind رأسك، ارفع الجزء العلوي من الجسم نحو الركبتين.<br>
+            <strong>الفوائد:</strong> يستهدف عضلات البطن العلوية، يحسن قوة الجذع، سهل للمبتدئين.<br>
+            <strong>التكرار:</strong> 3 مجموعات من 15-20 تكرار.
+        </p>
+        <p class="exercise-description" data-lang="en" style="display: none;">
+            <strong>Description:</strong> Effective exercise for isolating and strengthening the upper abdominal muscles.<br>
+            <strong>How to perform:</strong> Lie on your back with knees bent, place your hands behind your head, lift your upper body toward your knees.<br>
+            <strong>Benefits:</strong> Targets upper abdominal muscles, improves core strength, easy for beginners.<br>
+            <strong>Repetitions:</strong> 3 sets of 15-20 repetitions.
+        </p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">
+            <strong>Description:</strong> Exercice efficace pour isoler et renforcer les muscles abdominaux supérieurs.<br>
+            <strong>Comment effectuer:</strong> Allongez-vous sur le dos avec les genoux pliés, placez vos mains derrière la tête, soulevez le haut du corps vers les genoux.<br>
+            <strong>Avantages:</strong> Cible les muscles abdominaux supérieurs, améliore la force du tronc, facile pour les débutants.<br>
+            <strong>Répétitions:</strong> 3 séries de 15-20 répétitions.
+        </p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">لياقة</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Fitness</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Fitness</span>
+            <span class="exercise-tag" data-lang="ar">بطن</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Abs</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Abdos</span>
+        </div>
+    </div>
+</div>
+
+<div class="exercise-card" data-sport="fitness" data-muscle="abs" data-level="beginner">
+    <div class="exercise-image">صورة تمرين الإنحناء الجانبي</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">الإنحناء الجانبي (Side Bends)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">Side Bends</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Flexions Latérales</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">مبتدئ</span>
+            <span data-lang="en" style="display: none;">Beginner</span>
+            <span data-lang="fr" style="display: none;">Débutant</span>
+            <span data-lang="ar">دمبل (اختياري)</span>
+            <span data-lang="en" style="display: none;">Dumbbell (optional)</span>
+            <span data-lang="fr" style="display: none;">Haltère (optionnel)</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">
+            <strong>الوصف:</strong> تمرين يستهدف عضلات البطن الجانبية (المائلة).<br>
+            <strong>كيفية الأداء:</strong> قف بشكل مستقيم مع مباعدة قدميك، انحني جانباً ببطء ثم عد إلى الوضع المستقيم.<br>
+            <strong>الفوائد:</strong> يساعد في نحت الخصر، يحسن مرونة الجذع، يقوي العضلات المائلة.<br>
+            <strong>التكرار:</strong> 3 مجموعات من 15 تكرار لكل جانب.
+        </p>
+        <p class="exercise-description" data-lang="en" style="display: none;">
+            <strong>Description:</strong> Exercise targeting the side abdominal muscles (obliques).<br>
+            <strong>How to perform:</strong> Stand straight with feet apart, slowly bend sideways then return to upright position.<br>
+            <strong>Benefits:</strong> Helps sculpt the waist, improves torso flexibility, strengthens oblique muscles.<br>
+            <strong>Repetitions:</strong> 3 sets of 15 repetitions for each side.
+        </p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">
+            <strong>Description:</strong> Exercice ciblant les muscles abdominaux latéraux (obliques).<br>
+            <strong>Comment effectuer:</strong> Tenez-vous droit avec les pieds écartés, penchez-vous lentement sur le côté puis revenez à la position verticale.<br>
+            <strong>Avantages:</strong> Aide à sculpter la taille, améliore la flexibilité du torse, renforce les muscles obliques.<br>
+            <strong>Répétitions:</strong> 3 séries de 15 répétitions pour chaque côté.
+        </p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">لياقة</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Fitness</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Fitness</span>
+            <span class="exercise-tag" data-lang="ar">بطن</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Abs</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Abdos</span>
+        </div>
+    </div>
+</div>
+
+<div class="exercise-card" data-sport="fitness" data-muscle="legs" data-level="beginner">
+    <div class="exercise-image">صورة تمرين الجسر</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">الجسر (Glute Bridge)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">Glute Bridge</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Pont Fessier</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">مبتدئ</span>
+            <span data-lang="en" style="display: none;">Beginner</span>
+            <span data-lang="fr" style="display: none;">Débutant</span>
+            <span data-lang="ar">سجادة تمرين</span>
+            <span data-lang="en" style="display: none;">Exercise mat</span>
+            <span data-lang="fr" style="display: none;">Tapis d'exercice</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">
+            <strong>الوصف:</strong> تمرين فعال لتقوية عضلات الأرداف وأسفل الظهر.<br>
+            <strong>كيفية الأداء:</strong> استلقِ على ظهرك مع ثني الركبتين، ارفع الحوض لأعلى حتى يصبح الجسم في خط مستقيم.<br>
+            <strong>الفوائد:</strong> يقوي الأرداف وأسفل الظهر، يحسن أداء الرياضيين، يقلل آلام الظهر.<br>
+            <strong>التكرار:</strong> 3 مجموعات من 15-20 تكرار.
+        </p>
+        <p class="exercise-description" data-lang="en" style="display: none;">
+            <strong>Description:</strong> Effective exercise for strengthening glutes and lower back muscles.<br>
+            <strong>How to perform:</strong> Lie on your back with knees bent, lift your hips upward until your body forms a straight line.<br>
+            <strong>Benefits:</strong> Strengthens glutes and lower back, improves athletic performance, reduces back pain.<br>
+            <strong>Repetitions:</strong> 3 sets of 15-20 repetitions.
+        </p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">
+            <strong>Description:</strong> Exercice efficace pour renforcer les muscles fessiers et du bas du dos.<br>
+            <strong>Comment effectuer:</strong> Allongez-vous sur le dos avec les genoux pliés, soulevez les hanches vers le haut jusqu'à ce que le corps forme une ligne droite.<br>
+            <strong>Avantages:</strong> Renforce les fessiers et le bas du dos, améliore les performances athlétiques, réduit les maux de dos.<br>
+            <strong>Répétitions:</strong> 3 séries de 15-20 répétitions.
+        </p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">لياقة</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Fitness</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Fitness</span>
+            <span class="exercise-tag" data-lang="ar">أرجل</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Legs</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Jambes</span>
+        </div>
+    </div>
+</div>
+
+<div class="exercise-card" data-sport="fitness" data-muscle="arms" data-level="beginner">
+    <div class="exercise-image">صورة تمرين الضغط</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">الضغط (Push-ups)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">Push-ups</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Pompes</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">مبتدئ</span>
+            <span data-lang="en" style="display: none;">Beginner</span>
+            <span data-lang="fr" style="display: none;">Débutant</span>
+            <span data-lang="ar">لا يحتاج معدات</span>
+            <span data-lang="en" style="display: none;">No equipment</span>
+            <span data-lang="fr" style="display: none;">Aucun équipement</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">
+            <strong>الوصف:</strong> تمرين أساسي لتقوية عضلات الصدر والذراعين والكتفين.<br>
+            <strong>كيفية الأداء:</strong> استلقِ على بطنك، ثم ارفع جسمك باستخدام ذراعيك مع الحفاظ على استقامة الجسم.<br>
+            <strong>الفوائد:</strong> يقوي الجزء العلوي من الجسم، يحسن القوة الوظيفية، يمكن أداؤه في أي مكان.<br>
+            <strong>التكرار:</strong> 3 مجموعات من 10-15 تكرار.
+        </p>
+        <p class="exercise-description" data-lang="en" style="display: none;">
+            <strong>Description:</strong> Fundamental exercise for strengthening chest, arm, and shoulder muscles.<br>
+            <strong>How to perform:</strong> Lie on your stomach, then lift your body using your arms while keeping your body straight.<br>
+            <strong>Benefits:</strong> Strengthens upper body, improves functional strength, can be performed anywhere.<br>
+            <strong>Repetitions:</strong> 3 sets of 10-15 repetitions.
+        </p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">
+            <strong>Description:</strong> Exercice fondamental pour renforcer les muscles de la poitrine, des bras et des épaules.<br>
+            <strong>Comment effectuer:</strong> Allongez-vous sur le ventre, puis soulevez votre corps en utilisant vos bras tout en gardant le corps droit.<br>
+            <strong>Avantages:</strong> Renforce le haut du corps, améliore la force fonctionnelle, peut être effectué n'importe où.<br>
+            <strong>Répétitions:</strong> 3 séries de 10-15 répétitions.
+        </p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">لياقة</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Fitness</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Fitness</span>
+            <span class="exercise-tag" data-lang="ar">ذراعين</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Arms</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Bras</span>
+        </div>
+    </div>
+</div>
+
+<div class="exercise-card" data-sport="fitness" data-muscle="all" data-level="intermediate">
+    <div class="exercise-image">صورة تمرين المتسلقين</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">المتسلقين (Mountain Climbers)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">Mountain Climbers</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Grimpeurs</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">متوسط</span>
+            <span data-lang="en" style="display: none;">Intermediate</span>
+            <span data-lang="fr" style="display: none;">Intermédiaire</span>
+            <span data-lang="ar">سجادة تمرين</span>
+            <span data-lang="en" style="display: none;">Exercise mat</span>
+            <span data-lang="fr" style="display: none;">Tapis d'exercice</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">
+            <strong>الوصف:</strong> تمرين كارديو كامل الجسم يحسن اللياقة والقوة.<br>
+            <strong>كيفية الأداء:</strong> ابدأ بوضعية الضغط، ثم alternance بين bringing ركبتك towards صدرك بسرعة.<br>
+            <strong>الفوائد:</strong> يحسن اللياقة القلبية، يقوي الجسم بالكامل، يحرق سعرات حرارية عالية.<br>
+            <strong>المدة:</strong> 3 مجموعات من 30-60 ثانية.
+        </p>
+        <p class="exercise-description" data-lang="en" style="display: none;">
+            <strong>Description:</strong> Full-body cardio exercise that improves fitness and strength.<br>
+            <strong>How to perform:</strong> Start in a push-up position, then alternate bringing your knees toward your chest quickly.<br>
+            <strong>Benefits:</strong> Improves cardiovascular fitness, strengthens entire body, burns high calories.<br>
+            <strong>Duration:</strong> 3 sets of 30-60 seconds.
+        </p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">
+            <strong>Description:</strong> Exercice cardio complet qui améliore la forme physique et la force.<br>
+            <strong>Comment effectuer:</strong> Commencez en position de pompe, puis alternez en amenant rapidement vos genoux vers votre poitrine.<br>
+            <strong>Avantages:</strong> Améliore la forme cardiovasculaire, renforce tout le corps, brûle beaucoup de calories.<br>
+            <strong>Durée:</strong> 3 séries de 30-60 secondes.
+        </p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">لياقة</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Fitness</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Fitness</span>
+            <span class="exercise-tag" data-lang="ar">كارديو</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Cardio</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Cardio</span>
+        </div>
+    </div>
+</div>
+                    <!-- تمارين الجري -->
+<div class="exercise-card" data-sport="running" data-muscle="legs" data-level="beginner">
+    <div class="exercise-image">صورة تمرين الجري البطيء</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">الجري البطيء (Slow Jogging)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">Slow Jogging</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Jogging Lent</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">مبتدئ</span>
+            <span data-lang="en" style="display: none;">Beginner</span>
+            <span data-lang="fr" style="display: none;">Débutant</span>
+            <span data-lang="ar">حذاء رياضي مريح</span>
+            <span data-lang="en" style="display: none;">Comfortable athletic shoes</span>
+            <span data-lang="fr" style="display: none;">Chaussures de sport confortables</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">
+            <strong>الوصف:</strong> تمرين هوائي مثالي للمبتدئين، يتم بالجري بسرعة تسمح بالمحادثة.<br>
+            <strong>كيفية الأداء:</strong> ابدأ بالمشي السريع لمدة 5 دقائق، ثم اركض ببطء لمدة 20-30 دقيقة.<br>
+            <strong>الفوائد:</strong> يحسن صحة القلب، يزيد من قدرة التحمل، يساعد على حرق الدهون.<br>
+            <strong>النصائح:</strong> حافظ على استقامة ظهرك وتنفس بعمق.
+        </p>
+        <p class="exercise-description" data-lang="en" style="display: none;">
+            <strong>Description:</strong> Ideal aerobic exercise for beginners, performed at a pace that allows conversation.<br>
+            <strong>How to perform:</strong> Start with 5 minutes of brisk walking, then jog slowly for 20-30 minutes.<br>
+            <strong>Benefits:</strong> Improves heart health, increases endurance, helps burn fat.<br>
+            <strong>Tips:</strong> Keep your back straight and breathe deeply.
+        </p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">
+            <strong>Description:</strong> Exercice aérobique idéal pour les débutants, effectué à un rythme permettant la conversation.<br>
+            <strong>Comment effectuer:</strong> Commencez par 5 minutes de marche rapide, puis jogging lent pendant 20-30 minutes.<br>
+            <strong>Avantages:</strong> Améliore la santé cardiaque, augmente l'endurance, aide à brûler les graisses.<br>
+            <strong>Conseils:</strong> Gardez le dos droit et respirez profondément.
+        </p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">جري</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Running</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Course</span>
+            <span class="exercise-tag" data-lang="ar">مبتدئ</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Beginner</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Débutant</span>
+        </div>
+    </div>
+</div>
+
+<div class="exercise-card" data-sport="running" data-muscle="legs" data-level="intermediate">
+    <div class="exercise-image">صورة تمرين الجري المتقطع</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">الجري المتقطع (Interval Running)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">Interval Running</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Course par Intervalles</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">متوسط</span>
+            <span data-lang="en" style="display: none;">Intermediate</span>
+            <span data-lang="fr" style="display: none;">Intermédiaire</span>
+            <span data-lang="ar">حذاء رياضي، ساعة توقيت</span>
+            <span data-lang="en" style="display: none;">Athletic shoes, timer</span>
+            <span data-lang="fr" style="display: none;">Chaussures de sport, chronomètre</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">
+            <strong>الوصف:</strong> تمرين يتناوب بين فترات الجري السريع وفترات الاسترداد.<br>
+            <strong>كيفية الأداء:</strong> اركض بسرعة عالية لمدة 1 دقيقة، ثم امشي لمدة 2 دقائق. كرر 6-8 مرات.<br>
+            <strong>الفوائد:</strong> يزيد من السرعة، يحسن اللياقة القلبية، يحرق سعرات حرارية أكثر.<br>
+            <strong>النصائح:</strong> لا تنسَ التسخين الجيد قبل البدء وتمطيط العضلات بعد الانتهاء.
+        </p>
+        <p class="exercise-description" data-lang="en" style="display: none;">
+            <strong>Description:</strong> Exercise that alternates between fast running periods and recovery periods.<br>
+            <strong>How to perform:</strong> Run at high speed for 1 minute, then walk for 2 minutes. Repeat 6-8 times.<br>
+            <strong>Benefits:</strong> Increases speed, improves cardiovascular fitness, burns more calories.<br>
+            <strong>Tips:</strong> Don't forget to warm up well before starting and stretch muscles after finishing.
+        </p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">
+            <strong>Description:</strong> Exercice qui alterne entre des périodes de course rapide et des périodes de récupération.<br>
+            <strong>Comment effectuer:</strong> Courez à haute vitesse pendant 1 minute, puis marchez pendant 2 minutes. Répétez 6-8 fois.<br>
+            <strong>Avantages:</strong> Augmente la vitesse, améliore la forme cardiovasculaire, brûle plus de calories.<br>
+            <strong>Conseils:</strong> N'oubliez pas de vous échauffer avant de commencer et d'étirer les muscles après avoir terminé.
+        </p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">جري</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Running</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Course</span>
+            <span class="exercise-tag" data-lang="ar">متقطع</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Interval</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Intervalle</span>
+        </div>
+    </div>
+</div>
+
+<div class="exercise-card" data-sport="running" data-muscle="legs" data-level="intermediate">
+    <div class="exercise-image">صورة تمرين جري المرتفعات</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">جري المرتفعات (Hill Running)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">Hill Running</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Course en Côte</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">متوسط</span>
+            <span data-lang="en" style="display: none;">Intermediate</span>
+            <span data-lang="fr" style="display: none;">Intermédiaire</span>
+            <span data-lang="ar">حذاء رياضي، مرتفع طبيعي</span>
+            <span data-lang="en" style="display: none;">Athletic shoes, natural incline</span>
+            <span data-lang="fr" style="display: none;">Chaussures de sport, inclinaison naturelle</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">
+            <strong>الوصف:</strong> تمرين يتضمن الجري صعوداً على مرتفع ثم الهبوط.<br>
+            <strong>كيفية الأداء:</strong> اركض صعوداً لمدة 30-60 ثانية، ثم اهبط مشياً. كرر 8-10 مرات.<br>
+            <strong>الفوائد:</strong> يبني قوة الأرجل، يحسن القدرة على التحمل، يقوي عضلات المؤخرة.<br>
+            <strong>النصائح:</strong> حافظ على وتيرة ثابتة، استخدم ذراعيك للمساعدة في الدفع.
+        </p>
+        <p class="exercise-description" data-lang="en" style="display: none;">
+            <strong>Description:</strong> Exercise involving running uphill then downhill.<br>
+            <strong>How to perform:</strong> Run uphill for 30-60 seconds, then walk downhill. Repeat 8-10 times.<br>
+            <strong>Benefits:</strong> Builds leg strength, improves endurance, strengthens glute muscles.<br>
+            <strong>Tips:</strong> Maintain a steady pace, use your arms to help propel yourself.
+        </p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">
+            <strong>Description:</strong> Exercice impliquant de courir en montée puis en descente.<br>
+            <strong>Comment effectuer:</strong> Courez en montée pendant 30-60 secondes, puis descendez en marchant. Répétez 8-10 fois.<br>
+            <strong>Avantages:</strong> Développe la force des jambes, améliore l'endurance, renforce les muscles fessiers.<br>
+            <strong>Conseils:</strong> Maintenez un rythme régulier, utilisez vos bras pour vous propulser.
+        </p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">جري</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Running</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Course</span>
+            <span class="exercise-tag" data-lang="ar">مرتفعات</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Hills</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Côtes</span>
+        </div>
+    </div>
+</div>
+
+<div class="exercise-card" data-sport="running" data-muscle="legs" data-level="advanced">
+    <div class="exercise-image">صورة تمرين الجري السريع</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">الجري السريع (Sprint Running)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">Sprint Running</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Course de Sprint</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">متقدم</span>
+            <span data-lang="en" style="display: none;">Advanced</span>
+            <span data-lang="fr" style="display: none;">Avancé</span>
+            <span data-lang="ar">حذاء رياضي، مسار مستقيم</span>
+            <span data-lang="en" style="display: none;">Athletic shoes, straight path</span>
+            <span data-lang="fr" style="display: none;">Chaussures de sport, chemin droit</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">
+            <strong>الوصف:</strong> تمرين عالي الكثافة لتحسين السرعة والقوة الانفجارية.<br>
+            <strong>كيفية الأداء:</strong> اركض بأقصى سرعة لمسافة 100 متر، استرح 2 دقيقة. كرر 6-8 مرات.<br>
+            <strong>الفوائد:</strong> يطور السرعة القصوى، يحسن الأداء الرياضي، يزيد من التمثيل الغذائي.<br>
+            <strong>النصائح:</strong> ركز على التقنية الصحيحة، حافظ على استقامة الجسم.
+        </p>
+        <p class="exercise-description" data-lang="en" style="display: none;">
+            <strong>Description:</strong> High-intensity exercise for improving speed and explosive power.<br>
+            <strong>How to perform:</strong> Run at maximum speed for 100 meters, rest for 2 minutes. Repeat 6-8 times.<br>
+            <strong>Benefits:</strong> Develops maximum speed, improves athletic performance, increases metabolism.<br>
+            <strong>Tips:</strong> Focus on proper technique, keep your body straight.
+        </p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">
+            <strong>Description:</strong> Exercice de haute intensité pour améliorer la vitesse et la puissance explosive.<br>
+            <strong>Comment effectuer:</strong> Courez à vitesse maximale sur 100 mètres, reposez-vous 2 minutes. Répétez 6-8 fois.<br>
+            <strong>Avantages:</strong> Développe la vitesse maximale, améliore les performances athlétiques, augmente le métabolisme.<br>
+            <strong>Conseils:</strong> Concentrez-vous sur la technique appropriée, gardez le corps droit.
+        </p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">جري</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Running</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Course</span>
+            <span class="exercise-tag" data-lang="ar">سريع</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Sprint</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Sprint</span>
+        </div>
+    </div>
+</div>
+
+<div class="exercise-card" data-sport="running" data-muscle="legs" data-level="intermediate">
+    <div class="exercise-image">صورة تمرين جري التحمل</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">جري التحمل (Endurance Running)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">Endurance Running</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Course d'Endurance</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">متوسط</span>
+            <span data-lang="en" style="display: none;">Intermediate</span>
+            <span data-lang="fr" style="display: none;">Intermédiaire</span>
+            <span data-lang="ar">حذاء رياضي، مسافة طويلة</span>
+            <span data-lang="en" style="display: none;">Athletic shoes, long distance</span>
+            <span data-lang="fr" style="display: none;">Chaussures de sport, longue distance</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">
+            <strong>الوصف:</strong> تمرين لتحسين القدرة على التحمل cardiovascular لمسافات طويلة.<br>
+            <strong>كيفية الأداء:</strong> اركض بسرعة ثابتة ومعتدلة لمسافة 5-10 كم.<br>
+            <strong>الفوائد:</strong> يحسن كفاءة الجهاز القلبي التنفسي، يزيد من قدرة الرئتين، يقوي العظام.<br>
+            <strong>النصائح:</strong> حافظ على وتيرة يمكنك الاستمرار بها، استخدم تقنية التنفس العميق.
+        </p>
+        <p class="exercise-description" data-lang="en" style="display: none;">
+            <strong>Description:</strong> Exercise to improve cardiovascular endurance for long distances.<br>
+            <strong>How to perform:</strong> Run at a constant, moderate speed for 5-10 km.<br>
+            <strong>Benefits:</strong> Improves cardiorespiratory efficiency, increases lung capacity, strengthens bones.<br>
+            <strong>Tips:</strong> Maintain a pace you can sustain, use deep breathing technique.
+        </p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">
+            <strong>Description:</strong> Exercice pour améliorer l'endurance cardiovasculaire sur de longues distances.<br>
+            <strong>Comment effectuer:</strong> Courez à vitesse constante et modérée sur 5-10 km.<br>
+            <strong>Avantages:</strong> Améliore l'efficacité cardiorespiratoire, augmente la capacité pulmonaire, renforce les os.<br>
+            <strong>Conseils:</strong> Maintenez un rythme que vous pouvez soutenir, utilisez la technique de respiration profonde.
+        </p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">جري</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Running</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Course</span>
+            <span class="exercise-tag" data-lang="ar">تحمل</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Endurance</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Endurance</span>
+        </div>
+    </div>
+</div>
+
+<div class="exercise-card" data-sport="running" data-muscle="legs" data-level="beginner">
+    <div class="exercise-image">صورة تمرين المشي السريع</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">المشي السريع (Brisk Walking)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">Brisk Walking</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Marche Rapide</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">مبتدئ</span>
+            <span data-lang="en" style="display: none;">Beginner</span>
+            <span data-lang="fr" style="display: none;">Débutant</span>
+            <span data-lang="ar">حذاء مريح</span>
+            <span data-lang="en" style="display: none;">Comfortable shoes</span>
+            <span data-lang="fr" style="display: none;">Chaussures confortables</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">
+            <strong>الوصف:</strong> تمرين منخفض التأثير للمبتدئين أو من يعانون من مشاكل في المفاصل.<br>
+            <strong>كيفية الأداء:</strong> امشي بسرعة تزيد عن المشي العادي لمدة 30-45 دقيقة.<br>
+            <strong>الفوائد:</strong> يحسن صحة القلب، يساعد على إنقاص الوزن، يقوي عضلات الأرجل.<br>
+            <strong>النصائح:</strong> حافظ على استقامة الظهر، حرك ذراعيك بشكل طبيعي.
+        </p>
+        <p class="exercise-description" data-lang="en" style="display: none;">
+            <strong>Description:</strong> Low-impact exercise for beginners or those with joint issues.<br>
+            <strong>How to perform:</strong> Walk at a pace faster than normal walking for 30-45 minutes.<br>
+            <strong>Benefits:</strong> Improves heart health, helps with weight loss, strengthens leg muscles.<br>
+            <strong>Tips:</strong> Keep your back straight, move your arms naturally.
+        </p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">
+            <strong>Description:</strong> Exercice à faible impact pour les débutants ou ceux ayant des problèmes articulaires.<br>
+            <strong>Comment effectuer:</strong> Marchez à un rythme plus rapide que la marche normale pendant 30-45 minutes.<br>
+            <strong>Avantages:</strong> Améliore la santé cardiaque, aide à la perte de poids, renforce les muscles des jambes.<br>
+            <strong>Conseils:</strong> Gardez le dos droit, bougez vos bras naturellement.
+        </p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">جري</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Running</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Course</span>
+            <span class="exercise-tag" data-lang="ar">مشي</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Walking</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Marche</span>
+        </div>
+    </div>
+</div>
+                    <!-- تمارين الكارديو -->
+<div class="exercise-card" data-sport="cardio" data-muscle="legs" data-level="advanced">
+    <div class="exercise-image">صورة تمرين القفز على الصندوق</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">القفز على الصندوق (Box Jumps)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">Box Jumps</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Sauts sur Boîte</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">متقدم</span>
+            <span data-lang="en" style="display: none;">Advanced</span>
+            <span data-lang="fr" style="display: none;">Avancé</span>
+            <span data-lang="ar">صندوق متين</span>
+            <span data-lang="en" style="display: none;">Sturdy box</span>
+            <span data-lang="fr" style="display: none;">Boîte robuste</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">تمرين بليومترك يطور القوة الانفجارية والقدرة على القفز. يحسن الأداء الرياضي ويحرق سعرات حرارية عالية.</p>
+        <p class="exercise-description" data-lang="en" style="display: none;">Plyometric exercise that develops explosive power and jumping ability. Improves athletic performance and burns high calories.</p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">Exercice pliométrique qui développe la puissance explosive et la capacité de saut. Améliore les performances athlétiques et brûle beaucoup de calories.</p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">كارديو</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Cardio</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Cardio</span>
+        </div>
+    </div>
+</div>
+<!-- تمرين الكارديو 1 -->
+<div class="exercise-card" data-sport="cardio" data-muscle="legs" data-level="beginner">
+    <div class="exercise-image">صورة تمرين الركض في المكان</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">الركض في المكان (Running in Place)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">Running in Place</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Course sur Place</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">مبتدئ</span>
+            <span data-lang="en" style="display: none;">Beginner</span>
+            <span data-lang="fr" style="display: none;">Débutant</span>
+            <span data-lang="ar">لا يحتاج معدات</span>
+            <span data-lang="en" style="display: none;">No equipment</span>
+            <span data-lang="fr" style="display: none;">Aucun équipement</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">تمرين بسيط وفعال لرفع معدل ضربات القلب وتحسين اللياقة cardiovascular. مثالي للمبتدئين.</p>
+        <p class="exercise-description" data-lang="en" style="display: none;">Simple and effective exercise for raising heart rate and improving cardiovascular fitness. Ideal for beginners.</p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">Exercice simple et efficace pour augmenter le rythme cardiaque et améliorer la forme cardiovasculaire. Idéal pour les débutants.</p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">كارديو</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Cardio</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Cardio</span>
+        </div>
+    </div>
+</div>
+<!-- تمرين الكارديو 2 -->
+<div class="exercise-card" data-sport="cardio" data-muscle="legs" data-level="intermediate">
+    <div class="exercise-image">صورة تمرين صعود الدرج</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">صعود الدرج (Stair Climbing)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">Stair Climbing</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Montée d'Escalier</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">متوسط</span>
+            <span data-lang="en" style="display: none;">Intermediate</span>
+            <span data-lang="fr" style="display: none;">Intermédiaire</span>
+            <span data-lang="ar">درج أو جهاز صعود الدرج</span>
+            <span data-lang="en" style="display: none;">Stairs or stair climber</span>
+            <span data-lang="fr" style="display: none;">Escalier ou simulateur d'escalier</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">تمرين ممتاز لتقوية عضلات الأرجل والأرداف مع تحسين اللياقة القلبية والتنفسية وحرق السعرات الحرارية.</p>
+        <p class="exercise-description" data-lang="en" style="display: none;">Excellent exercise for strengthening leg and glute muscles while improving cardiorespiratory fitness and burning calories.</p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">Exercice excellent pour renforcer les muscles des jambes et des fessiers tout en améliorant la forme cardiorespiratoire et en brûlant des calories.</p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">كارديو</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Cardio</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Cardio</span>
+        </div>
+    </div>
+</div>
+
+<!-- تمرين الكارديو 3 -->
+<div class="exercise-card" data-sport="cardio" data-muscle="legs" data-level="advanced">
+    <div class="exercise-image">صورة تمرين القفز على الصندوق</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">القفز على الصندوق (Box Jumps)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">Box Jumps</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Sauts sur Boîte</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">متقدم</span>
+            <span data-lang="en" style="display: none;">Advanced</span>
+            <span data-lang="fr" style="display: none;">Avancé</span>
+            <span data-lang="ar">صندوق متين</span>
+            <span data-lang="en" style="display: none;">Sturdy box</span>
+            <span data-lang="fr" style="display: none;">Boîte robuste</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">تمرين بليومترك يطور القوة الانفجارية والقدرة على القفز. يحسن الأداء الرياضي ويحرق سعرات حرارية عالية.</p>
+        <p class="exercise-description" data-lang="en" style="display: none;">Plyometric exercise that develops explosive power and jumping ability. Improves athletic performance and burns high calories.</p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">Exercice pliométrique qui développe la puissance explosive et la capacité de saut. Améliore les performances athlétiques et brûle beaucoup de calories.</p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">كارديو</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Cardio</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Cardio</span>
+        </div>
+    </div>
+</div>
+
+<!-- تمرين الكارديو 4 -->
+<div class="exercise-card" data-sport="cardio" data-muscle="legs" data-level="intermediate">
+    <div class="exercise-image">صورة تمرين الدراجة الثابتة</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">الدراجة الثابتة (Stationary Bike)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">Stationary Bike</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Vélo Stationnaire</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">متوسط</span>
+            <span data-lang="en" style="display: none;">Intermediate</span>
+            <span data-lang="fr" style="display: none;">Intermédiaire</span>
+            <span data-lang="ar">دراجة ثابتة</span>
+            <span data-lang="en" style="display: none;">Stationary bike</span>
+            <span data-lang="fr" style="display: none;">Vélo stationnaire</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">تمرين منخفض التأثير ممتاز لتحسين اللياقة القلبية وتقوية عضلات الأرجل مع حماية المفاصل.</p>
+        <p class="exercise-description" data-lang="en" style="display: none;">Low-impact exercise excellent for improving cardiovascular fitness and strengthening leg muscles while protecting joints.</p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">Exercice à faible impact excellent pour améliorer la forme cardiovasculaire et renforcer les muscles des jambes tout en protégeant les articulations.</p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">كارديو</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Cardio</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Cardio</span>
+        </div>
+    </div>
+</div>
+
+<!-- تمرين الكارديو 5 -->
+<div class="exercise-card" data-sport="cardio" data-muscle="all" data-level="intermediate">
+    <div class="exercise-image">صورة تمرين الآلة البيضاوية</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">الآلة البيضاوية (Elliptical Machine)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">Elliptical Machine</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Machine Elliptique</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">متوسط</span>
+            <span data-lang="en" style="display: none;">Intermediate</span>
+            <span data-lang="fr" style="display: none;">Intermédiaire</span>
+            <span data-lang="ar">آلة بيضاوية</span>
+            <span data-lang="en" style="display: none;">Elliptical machine</span>
+            <span data-lang="fr" style="display: none;">Machine elliptique</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">تمرين كارديو كامل الجسم منخفض التأثير. يعمل على تحسين اللياقة القلبية وتقوية الجزء العلوي والسفلي من الجسم.</p>
+        <p class="exercise-description" data-lang="en" style="display: none;">Full-body, low-impact cardio exercise. Works to improve cardiovascular fitness and strengthen both upper and lower body.</p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">Exercice cardio complet à faible impact. Travaille à améliorer la forme cardiovasculaire et à renforcer le haut et le bas du corps.</p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">كارديو</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Cardio</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Cardio</span>
+        </div>
+    </div>
+</div>
+                
+<!-- تمرين 3 -->
+<div class="exercise-card" data-sport="bodybuilding" data-muscle="shoulders" data-level="advanced">
+    <div class="exercise-image">صورة تمرين الطيران العكسي بكابل عالي</div>
+    <div class="exercise-info">
+        <h3 class="exercise-title" data-lang="ar">الطيران العكسي بكابل عالي (High Pulley Cable Reverse Fly)</h3>
+        <h3 class="exercise-title" data-lang="en" style="display: none;">High Pulley Cable Reverse Fly</h3>
+        <h3 class="exercise-title" data-lang="fr" style="display: none;">Écarté Inversé à la Poulie Haute</h3>
+        <div class="exercise-meta">
+            <span data-lang="ar">متقدم</span>
+            <span data-lang="en" style="display: none;">Advanced</span>
+            <span data-lang="fr" style="display: none;">Avancé</span>
+            <span data-lang="ar">آلة كابل</span>
+            <span data-lang="en" style="display: none;">Cable machine</span>
+            <span data-lang="fr" style="display: none;">Machine à câble</span>
+        </div>
+        <p class="exercise-description" data-lang="ar">تمرين متقدم يستهدف العضلات الخلفية للكتف والظهر العلوي. يساعد في تحسين وضعية الجسم وتوازن الكتفين.</p>
+        <p class="exercise-description" data-lang="en" style="display: none;">Advanced exercise targeting the rear shoulder muscles and upper back. Helps improve posture and shoulder balance.</p>
+        <p class="exercise-description" data-lang="fr" style="display: none;">Exercice avancé ciblant les muscles postérieurs de l'épaule et le haut du dos. Aide à améliorer la posture et l'équilibre des épaules.</p>
+        <div class="exercise-tags">
+            <span class="exercise-tag" data-lang="ar">أكتاف، ظهر</span>
+            <span class="exercise-tag" data-lang="en" style="display: none;">Shoulders, Back</span>
+            <span class="exercise-tag" data-lang="fr" style="display: none;">Épaules, Dos</span>
+        </div>
+    </div>
+</div>
+
+                    <!-- تمارين الصدر -->
+                    <div class="exercise-card" data-sport="bodybuilding" data-muscle="chest" data-level="intermediate">
+                        <div class="exercise-image">صورة تمرين ضغط الصدر بالبار</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">ضغط الصدر بالبار (Barbell Bench Press)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">Barbell Bench Press</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Développé Couché à la Barre</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متوسط</span>
+                                <span data-lang="en" style="display: none;">Intermediate</span>
+                                <span data-lang="fr" style="display: none;">Intermédiaire</span>
+                                <span data-lang="ar">باربل، مقعد</span>
+                                <span data-lang="en" style="display: none;">Barbell, Bench</span>
+                                <span data-lang="fr" style="display: none;">Barre, Banc</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين أساسي لتطوير القوة والحجم لعضلة الصدر. يتم الاستلقاء على مقعد ورفع الباربل لأعلى ثم خفضه للصدر.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Fundamental exercise for developing chest strength and size. Performed by lying on a bench and lifting a barbell upward then lowering it to the chest.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice fondamental pour développer la force et le volume de la poitrine. Effectué en s'allongeant sur un banc et en soulevant une barre vers le haut puis en l'abaissant vers la poitrine.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">صدر</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Chest</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Poitrine</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-card" data-sport="bodybuilding" data-muscle="chest" data-level="intermediate">
+                        <div class="exercise-image">صورة تمرين ضغط الصدر بالدمبل</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">ضغط الصدر بالدمبل (Dumbbell Bench Press)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">Dumbbell Bench Press</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Développé Couché aux Haltères</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متوسط</span>
+                                <span data-lang="en" style="display: none;">Intermediate</span>
+                                <span data-lang="fr" style="display: none;">Intermédiaire</span>
+                                <span data-lang="ar">دمبل، مقعد</span>
+                                <span data-lang="en" style="display: none;">Dumbbells, Bench</span>
+                                <span data-lang="fr" style="display: none;">Haltères, Banc</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين ممتاز لعزل عضلات الصدر مع توفير مجال حركة أوسع مقارنة بالباربل.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Excellent exercise for isolating chest muscles with a wider range of motion compared to barbell.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Excellent exercice pour isoler les muscles de la poitrine avec une amplitude de mouvement plus large comparé à la barre.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">صدر</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Chest</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Poitrine</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-card" data-sport="bodybuilding" data-muscle="chest" data-level="intermediate">
+                        <div class="exercise-image">صورة تمرين ضغط البار المائل العلوي</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">ضغط البار المائل العلوي (Incline Barbell Press)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">Incline Barbell Press</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Développé Incliné à la Barre</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متوسط</span>
+                                <span data-lang="en" style="display: none;">Intermediate</span>
+                                <span data-lang="fr" style="display: none;">Intermédiaire</span>
+                                <span data-lang="ar">باربل، مقعد مائل</span>
+                                <span data-lang="en" style="display: none;">Barbell, Incline Bench</span>
+                                <span data-lang="fr" style="display: none;">Barre, Banc Incliné</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين يستهدف الجزء العلوي من الصدر. يتم بأداء تمرين الضغط على مقعد مائل بزاوية 30-45 درجة.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Exercise targeting the upper chest. Performed by doing press on an incline bench at 30-45 degrees.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice ciblant la partie supérieure de la poitrine. Effectué en faisant une presse sur un banc incliné à 30-45 degrés.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">صدر</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Chest</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Poitrine</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-card" data-sport="bodybuilding" data-muscle="chest" data-level="intermediate">
+                        <div class="exercise-image">صورة تمرين ضغط الدمبل المائل العلوي</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">ضغط الدمبل المائل العلوي (Incline Dumbbell Press)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">Incline Dumbbell Press</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Développé Incliné aux Haltères</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متوسط</span>
+                                <span data-lang="en" style="display: none;">Intermediate</span>
+                                <span data-lang="fr" style="display: none;">Intermédiaire</span>
+                                <span data-lang="ar">دمبل، مقعد مائل</span>
+                                <span data-lang="en" style="display: none;">Dumbbells, Incline Bench</span>
+                                <span data-lang="fr" style="display: none;">Haltères, Banc Incliné</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين يستهدف الجزء العلوي من الصدر مع توفير مجال حركة أوسع. يتم بأداء تمرين الضغط بالدمبل على مقعد مائل.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Exercise targeting the upper chest with a wider range of motion. Performed by doing dumbbell press on an incline bench.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice ciblant la partie supérieure de la poitrine avec une amplitude de mouvement plus large. Effectué en faisant une presse aux haltères sur un banc incliné.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">صدر</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Chest</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Poitrine</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-card" data-sport="bodybuilding" data-muscle="chest" data-level="intermediate">
+                        <div class="exercise-image">صورة تمرين ضغط المائل السفلي</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">ضغط المائل السفلي (Decline Dumbbell/Barbell Press)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">Decline Dumbbell/Barbell Press</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Développé Décliné aux Haltères/Barre</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متوسط</span>
+                                <span data-lang="en" style="display: none;">Intermediate</span>
+                                <span data-lang="fr" style="display: none;">Intermédiaire</span>
+                                <span data-lang="ar">دمبل/باربل، مقعد منحدر</span>
+                                <span data-lang="en" style="display: none;">Dumbbell/Barbell, Decline Bench</span>
+                                <span data-lang="fr" style="display: none;">Haltères/Barre, Banc Décliné</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين يستهدف الجزء السفلي من الصدر. يتم بأداء تمرين الضغط على مقعد منحدر.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Exercise targeting the lower chest. Performed by doing press on a decline bench.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice ciblant la partie inférieure de la poitrine. Effectué en faisant une presse sur un banc décliné.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">صدر</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Chest</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Poitrine</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-card" data-sport="bodybuilding" data-muscle="chest" data-level="intermediate">
+                        <div class="exercise-image">صورة تمرين تفتيح الدمبل</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">تفتيح الدمبل (Dumbbell Flye)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">Dumbbell Flye</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Écarté aux Haltères</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متوسط</span>
+                                <span data-lang="en" style="display: none;">Intermediate</span>
+                                <span data-lang="fr" style="display: none;">Intermédiaire</span>
+                                <span data-lang="ar">دمبل، مقعد</span>
+                                <span data-lang="en" style="display: none;">Dumbbells, Bench</span>
+                                <span data-lang="fr" style="display: none;">Haltères, Banc</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين عزل لعضلات الصدر يعمل على توسيع القفص الصدري وتحسين شكل الصدر.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Isolation exercise for chest muscles that works on expanding the ribcage and improving chest shape.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice d'isolation pour les muscles de la poitrine qui travaille à l'expansion de la cage thoracique et à l'amélioration de la forme de la poitrine.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">صدر</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Chest</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Poitrine</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تمارين الظهر -->
+                    <div class="exercise-card" data-sport="bodybuilding" data-muscle="back" data-level="intermediate">
+                        <div class="exercise-image">صورة تمرين السحب العلوي بالبار</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">سحب علوي بالبار (Pull-Up)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">Pull-Up</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Traction</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متوسط</span>
+                                <span data-lang="en" style="display: none;">Intermediate</span>
+                                <span data-lang="fr" style="display: none;">Intermédiaire</span>
+                                <span data-lang="ar">بار العقلة</span>
+                                <span data-lang="en" style="display: none;">Pull-up Bar</span>
+                                <span data-lang="fr" style="display: none;">Barre de Traction</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين أساسي لتقوية عضلات الظهر والذراعين. يتم بالتمسك بالبار وسحب الجسم لأعلى حتى يصل الذقن فوق البار.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Fundamental exercise for strengthening back and arm muscles. Performed by gripping the bar and pulling the body up until the chin is above the bar.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice fondamental pour renforcer les muscles du dos et des bras. Effectué en saisissant la barre et en tirant le corps vers le haut jusqu'à ce que le menton soit au-dessus de la barre.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">ظهر</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Back</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Dos</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-card" data-sport="bodybuilding" data-muscle="back" data-level="intermediate">
+                        <div class="exercise-image">صورة تمرين السحب السفلي</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">سحب سفلي (Chin-Up)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">Chin-Up</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Traction Supination</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متوسط</span>
+                                <span data-lang="en" style="display: none;">Intermediate</span>
+                                <span data-lang="fr" style="display: none;">Intermédiaire</span>
+                                <span data-lang="ar">بار العقلة</span>
+                                <span data-lang="en" style="display: none;">Pull-up Bar</span>
+                                <span data-lang="fr" style="display: none;">Barre de Traction</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين يركز على عضلات الظهر والعضلة ذات الرأسين. يتم بأسلوب قبضة تحتية.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Exercise focusing on back muscles and biceps. Performed with an underhand grip.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice concentré sur les muscles du dos et les biceps. Effectué avec une prise en supination.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">ظهر، ذراعين</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Back, Arms</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Dos, Bras</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-card" data-sport="bodybuilding" data-muscle="back" data-level="intermediate">
+                        <div class="exercise-image">صورة تمرين السحب العلوي الواسع</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">سحب علوي واسع (Wide-Grip Lat Pulldown)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">Wide-Grip Lat Pulldown</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Traction Large à la Poulie</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متوسط</span>
+                                <span data-lang="en" style="display: none;">Intermediate</span>
+                                <span data-lang="fr" style="display: none;">Intermédiaire</span>
+                                <span data-lang="ar">آلة السحب</span>
+                                <span data-lang="en" style="display: none;">Pulldown Machine</span>
+                                <span data-lang="fr" style="display: none;">Machine à Poulie</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين ممتاز لتطوير عرض الظهر. يتم بسحب البار نحو الصدر بقبضة واسعة.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Excellent exercise for developing back width. Performed by pulling the bar toward the chest with a wide grip.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice excellent pour développer la largeur du dos. Effectué en tirant la barre vers la poitrine avec une prise large.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">ظهر</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Back</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Dos</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-card" data-sport="bodybuilding" data-muscle="back" data-level="intermediate">
+                        <div class="exercise-image">صورة تمرين السحب القبضة المحايدة</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">سحب قبضة محايدة (Close/Neutral-Grip Pulldown)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">Close/Neutral-Grip Pulldown</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Traction Prise Neutre</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متوسط</span>
+                                <span data-lang="en" style="display: none;">Intermediate</span>
+                                <span data-lang="fr" style="display: none;">Intermédiaire</span>
+                                <span data-lang="ar">آلة السحب</span>
+                                <span data-lang="en" style="display: none;">Pulldown Machine</span>
+                                <span data-lang="fr" style="display: none;">Machine à Poulie</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين يستهدف عضلات الظهر مع تقليل الضغط على المفاصل. يتم بقبضة محايدة وضيفة.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Exercise targeting back muscles with reduced joint stress. Performed with a neutral close grip.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice ciblant les muscles du dos avec un stress articulaire réduit. Effectué avec une prise neutre et serrée.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">ظهر</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Back</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Dos</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-card" data-sport="bodybuilding" data-muscle="back" data-level="intermediate">
+                        <div class="exercise-image">صورة تمرين تجديف الكيبل جلوس</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">تجديف كيبل جلوس (Seated Cable Row)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">Seated Cable Row</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Tirage Horizontal Assis</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متوسط</span>
+                                <span data-lang="en" style="display: none;">Intermediate</span>
+                                <span data-lang="fr" style="display: none;">Intermédiaire</span>
+                                <span data-lang="ar">آلة الكيبل</span>
+                                <span data-lang="en" style="display: none;">Cable Machine</span>
+                                <span data-lang="fr" style="display: none;">Machine à Câble</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين ممتاز لتطوير سمك الظهر. يتم بالجلوس وسحب المقبض نحو الصدر.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Excellent exercise for developing back thickness. Performed by sitting and pulling the handle toward the chest.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice excellent pour développer l'épaisseur du dos. Effectué en s'asseyant et en tirant la poignée vers la poitrine.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">ظهر</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Back</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Dos</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-card" data-sport="bodybuilding" data-muscle="back" data-level="intermediate">
+                        <div class="exercise-image">صورة تمرين تجديف دمبل بيد واحدة</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">تجديف دمبل بيد واحدة (One-Arm Dumbbell Row)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">One-Arm Dumbbell Row</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Tirage Haltère Unilatéral</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متوسط</span>
+                                <span data-lang="en" style="display: none;">Intermediate</span>
+                                <span data-lang="fr" style="display: none;">Intermédiaire</span>
+                                <span data-lang="ar">دمبل، مقعد</span>
+                                <span data-lang="en" style="display: none;">Dumbbell, Bench</span>
+                                <span data-lang="fr" style="display: none;">Haltère, Banc</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين يعمل على تطوير كل جانب من الظهر على حدة. يتم بالانحناء وسحب الدمبل نحو الصدر.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Exercise that develops each side of the back separately. Performed by bending over and pulling the dumbbell toward the chest.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice qui développe chaque côté du dos séparément. Effectué en se penchant et en tirant l'haltère vers la poitrine.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">ظهر</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Back</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Dos</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-card" data-sport="bodybuilding" data-muscle="back" data-level="intermediate">
+                        <div class="exercise-image">صورة تمرين تجديف بار منحني</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">تجديف بار منحني (Barbell Bent-Over Row)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">Barbell Bent-Over Row</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Tirage Pencher à la Barre</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متوسط</span>
+                                <span data-lang="en" style="display: none;">Intermediate</span>
+                                <span data-lang="fr" style="display: none;">Intermédiaire</span>
+                                <span data-lang="ar">باربل</span>
+                                <span data-lang="en" style="display: none;">Barbell</span>
+                                <span data-lang="fr" style="display: none;">Barre</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين أساسي لتطوير القوة والسمك لعضلات الظهر. يتم بالانحناء للأمام وسحب الباربل نحو الصدر.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Fundamental exercise for developing back strength and thickness. Performed by bending forward and pulling the barbell toward the chest.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice fondamental pour développer la force et l'épaisseur du dos. Effectué en se penchant en avant et en tirant la barre vers la poitrine.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">ظهر</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Back</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Dos</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-card" data-sport="bodybuilding" data-muscle="back" data-level="advanced">
+                        <div class="exercise-image">صورة تمرين الرفعة المميتة</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">الرفعة المميتة (Deadlift)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">Deadlift</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Soulevé de Terre</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متقدم</span>
+                                <span data-lang="en" style="display: none;">Advanced</span>
+                                <span data-lang="fr" style="display: none;">Avancé</span>
+                                <span data-lang="ar">باربل</span>
+                                <span data-lang="en" style="display: none;">Barbell</span>
+                                <span data-lang="fr" style="display: none;">Barre</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين متقدم يعمل على تقوية عضلات الظهر والأرجل والأرداف. يتطلب تقنية صحيحة لتجنب الإصابات.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Advanced exercise that strengthens back, leg, and glute muscles. Requires proper technique to avoid injuries.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice avancé qui renforce les muscles du dos, des jambes et des fessiers. Nécessite une technique appropriée pour éviter les blessures.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">ظهر، أرجل</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Back, Legs</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Dos, Jambes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تمارين الأكتاف -->
+                    <div class="exercise-card" data-sport="bodybuilding" data-muscle="shoulders" data-level="intermediate">
+                        <div class="exercise-image">صورة تمرين ضغط الكتف بالدمبل جلوس</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">ضغط الكتف بالدمبل جلوس (Seated Dumbbell Shoulder Press)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">Seated Dumbbell Shoulder Press</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Développé Épaules aux Haltères Assis</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متوسط</span>
+                                <span data-lang="en" style="display: none;">Intermediate</span>
+                                <span data-lang="fr" style="display: none;">Intermédiaire</span>
+                                <span data-lang="ar">دمبل، مقعد</span>
+                                <span data-lang="en" style="display: none;">Dumbbells, Bench</span>
+                                <span data-lang="fr" style="display: none;">Haltères, Banc</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين ممتاز لتطوير القوة والحجم لعضلات الكتف الأمامية والجانبية. يتم بالجلوس على مقعد ورفع الدمبلز لأعلى.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Excellent exercise for developing strength and size of the front and side shoulder muscles. Performed by sitting on a bench and lifting dumbbells upward.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice excellent pour développer la force et le volume des muscles avant et latéraux de l'épaule. Effectué en s'asseyant sur un banc et en soulevant les haltères vers le haut.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">أكتاف</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Shoulders</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Épaules</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-card" data-sport="bodybuilding" data-muscle="shoulders" data-level="intermediate">
+                        <div class="exercise-image">صورة تمرين الرفرفة الجانبية بالدمبل</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">الرفرفة الجانبية بالدمبل (Dumbbell Lateral Raise)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">Dumbbell Lateral Raise</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Élévation Latérale aux Haltères</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متوسط</span>
+                                <span data-lang="en" style="display: none;">Intermediate</span>
+                                <span data-lang="fr" style="display: none;">Intermédiaire</span>
+                                <span data-lang="ar">دمبل</span>
+                                <span data-lang="en" style="display: none;">Dumbbells</span>
+                                <span data-lang="fr" style="display: none;">Haltères</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين متخصص لعزل وتطوير العضلات الجانبية للأكتاف (الدالية الوسطى). يساعد في توسيع عرض الكتفين.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Specialized exercise for isolating and developing the side shoulder muscles (medial deltoids). Helps widen shoulder width.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice spécialisé pour isoler et développer les muscles latéraux des épaules (deltoïdes médians). Aide à élargir la largeur des épaules.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">أكتاف</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Shoulders</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Épaules</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-card" data-sport="bodybuilding" data-muscle="shoulders" data-level="intermediate">
+                        <div class="exercise-image">صورة تمرين الرفرفة الأمامية بالدمبل</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">الرفرفة الأمامية بالدمبل (Dumbbell Front Raise)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">Dumbbell Front Raise</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Élévation Frontale aux Haltères</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متوسط</span>
+                                <span data-lang="en" style="display: none;">Intermediate</span>
+                                <span data-lang="fr" style="display: none;">Intermédiaire</span>
+                                <span data-lang="ar">دمبل</span>
+                                <span data-lang="en" style="display: none;">Dumbbells</span>
+                                <span data-lang="fr" style="display: none;">Haltères</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين يستهدف العضلات الأمامية للكتف (الدالية الأمامية). يساعد في بناء كتلة وقوة الجزء الأمامي من الكتف.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Exercise targeting the front shoulder muscles (anterior deltoids). Helps build mass and strength in the front part of the shoulder.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice ciblant les muscles antérieurs de l'épaule (deltoïdes antérieurs). Aide à construire la masse et la force de la partie avant de l'épaule.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">أكتاف</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Shoulders</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Épaules</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-card" data-sport="bodybuilding" data-muscle="shoulders" data-level="advanced">
+                        <div class="exercise-image">صورة تمرين الطيران العكسي بكابل عالي</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">الطيران العكسي بكابل عالي (High Pulley Cable Reverse Fly)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">High Pulley Cable Reverse Fly</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Écarté Inversé à la Poulie Haute</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متقدم</span>
+                                <span data-lang="en" style="display: none;">Advanced</span>
+                                <span data-lang="fr" style="display: none;">Avancé</span>
+                                <span data-lang="ar">آلة كابل</span>
+                                <span data-lang="en" style="display: none;">Cable machine</span>
+                                <span data-lang="fr" style="display: none;">Machine à câble</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين متقدم يستهدف العضلات الخلفية للكتف والظهر العلوي. يساعد في تحسين وضعية الجسم وتوازن الكتفين.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Advanced exercise targeting the rear shoulder muscles and upper back. Helps improve posture and shoulder balance.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice avancé ciblant les muscles postérieurs de l'épaule et le haut du dos. Aide à améliorer la posture et l'équilibre des épaules.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">أكتاف، ظهر</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Shoulders, Back</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Épaules, Dos</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تمارين أخرى ستضاف هنا -->
+                    
+                    <!-- تمارين اللياقة البدنية -->
+                    <div class="exercise-card" data-sport="fitness" data-muscle="abs" data-level="beginner">
+                        <div class="exercise-image">صورة تمرين البلانك</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">البلانك (Plank)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">Plank</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Gainage</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">مبتدئ</span>
+                                <span data-lang="en" style="display: none;">Beginner</span>
+                                <span data-lang="fr" style="display: none;">Débutant</span>
+                                <span data-lang="ar">لا يحتاج معدات</span>
+                                <span data-lang="en" style="display: none;">No equipment</span>
+                                <span data-lang="fr" style="display: none;">Aucun équipement</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين ثبات لتقوية عضلات البطن والجذع. يتم بوضعية الضغط مع الساعدين على الأرض.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Stability exercise to strengthen core and abdominal muscles. Performed in a push-up position with forearms on the ground.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice de stabilité pour renforcer les muscles du tronc et abdominaux. Effectué en position de pompe avec les avant-bras au sol.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">بطن</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Abs</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Abdos</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- تمارين الكارديو -->
+                    <div class="exercise-card" data-sport="cardio" data-muscle="legs" data-level="intermediate">
+                        <div class="exercise-image">صورة تمرين القفز</div>
+                        <div class="exercise-info">
+                            <h3 class="exercise-title" data-lang="ar">القفز على الحبل (Jump Rope)</h3>
+                            <h3 class="exercise-title" data-lang="en" style="display: none;">Jump Rope</h3>
+                            <h3 class="exercise-title" data-lang="fr" style="display: none;">Saut à la Corde</h3>
+                            <div class="exercise-meta">
+                                <span data-lang="ar">متوسط</span>
+                                <span data-lang="en" style="display: none;">Intermediate</span>
+                                <span data-lang="fr" style="display: none;">Intermédiaire</span>
+                                <span data-lang="ar">حبل القفز</span>
+                                <span data-lang="en" style="display: none;">Jump rope</span>
+                                <span data-lang="fr" style="display: none;">Corde à sauter</span>
+                            </div>
+                            <p class="exercise-description" data-lang="ar">تمرين كارديو فعال لحرق الدهون وتحimproving coordination and endurance.</p>
+                            <p class="exercise-description" data-lang="en" style="display: none;">Effective cardio exercise for burning fat and improving coordination and endurance.</p>
+                            <p class="exercise-description" data-lang="fr" style="display: none;">Exercice cardio efficace pour brûler les graisses et améliorer la coordination et l'endurance.</p>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag" data-lang="ar">كارديو</span>
+                                <span class="exercise-tag" data-lang="en" style="display: none;">Cardio</span>
+                                <span class="exercise-tag" data-lang="fr" style="display: none;">Cardio</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     <script>
+
+
+      document.addEventListener('DOMContentLoaded', () => {
+        // أزرار اللغة والنصوص متعددة اللغات (كنستثني language selector)
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const allLangElements = Array.from(document.querySelectorAll('[data-lang]'))
+          .filter(el => !el.closest('.language-selector'));
+
+        // عناصر الفلترة
+        const sportItems = document.querySelectorAll('.sport-item');
+        const muscleOptions = document.querySelectorAll('.filter-option[data-muscle]');
+        const levelOptions = document.querySelectorAll('.filter-option[data-level]');
+        const exerciseCards = document.querySelectorAll('.exercise-card');
+        const mainContent = document.querySelector('.main-content');
+        const darkModeToggle = document.querySelector('.dark-mode-toggle');
+
+        // الحالة الحالية
+        const state = {
+          lang: document.querySelector('.lang-btn.active')?.dataset.lang || 'ar',
+          sport: document.querySelector('.sport-item.active')?.dataset.sport || 'all',
+          muscle: document.querySelector('.filter-option[data-muscle].active')?.dataset.muscle || 'all',
+          level: document.querySelector('.filter-option[data-level].active')?.dataset.level || 'all',
+          darkMode: localStorage.getItem('darkMode') === 'true'
+        };
+
+        // تطبيق الوضع الليلي إذا كان مفعل
+        function toggleDarkMode() {
+  state.darkMode = !state.darkMode;
+  if (state.darkMode) {
+    document.body.classList.add('dark-mode');
+  } else {
+    document.body.classList.remove('dark-mode');
+  }
+  localStorage.setItem('darkMode', state.darkMode);
+}
+
+// إضافة event listener لزر الوضع الليلي
+document.querySelector('.dark-mode-toggle').addEventListener('click', toggleDarkMode);
+
+        function applyLang() {
+          const dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+          document.documentElement.setAttribute('dir', dir);
+          document.documentElement.setAttribute('lang', state.lang);
+          document.body.setAttribute('dir', dir);
+
+          allLangElements.forEach(el => {
+            el.style.display = el.getAttribute('data-lang') === state.lang ? '' : 'none';
+          });
+        }
+
+        function applyFilters() {
+          exerciseCards.forEach(card => {
+            const matchSport = state.sport === 'all' || card.dataset.sport === state.sport;
+            const matchMuscle = state.muscle === 'all' || card.dataset.muscle === state.muscle || card.dataset.muscle === 'all';
+            const matchLevel = state.level === 'all' || card.dataset.level === state.level;
+            card.style.display = (matchSport && matchMuscle && matchLevel) ? '' : 'none';
+          });
+
+          // إخفاء أو إظهار الفلتر بناءً على الرياضة المختارة
+          if (state.sport === 'all') {
+            mainContent.classList.remove('filters-hidden');
+          } else {
+            mainContent.classList.add('filters-hidden');
+          }
+        }
+ // تبديل الوضع الليلي
+        darkModeToggle.addEventListener('click', toggleDarkMode);
+        function toggleDarkMode() {
+          state.darkMode = !state.darkMode;
+          if (state.darkMode) {
+            document.body.classList.add('dark-mode');
+          } else {
+            document.body.classList.remove('dark-mode');
+          }
+          localStorage.setItem('darkMode', state.darkMode);
+        }
+
+        // تهيئة
+        applyLang();
+        applyFilters();
+
+        // تبديل اللغة
+        langButtons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            langButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.lang = btn.dataset.lang;
+            applyLang();
+          });
+        });
+
+        // فلترة الرياضة
+        sportItems.forEach(item => {
+          item.addEventListener('click', () => {
+            sportItems.forEach(i => {
+              i.classList.remove('active');
+              i.setAttribute('aria-pressed', 'false');
+            });
+            item.classList.add('active');
+            item.setAttribute('aria-pressed', 'true');
+            state.sport = item.dataset.sport || 'all';
+            applyFilters();
+          });
+        });
+
+        // فلترة العضلة
+        muscleOptions.forEach(opt => {
+          opt.addEventListener('click', () => {
+            muscleOptions.forEach(o => {
+              o.classList.remove('active');
+              o.setAttribute('aria-pressed', 'false');
+            });
+            opt.classList.add('active');
+            opt.setAttribute('aria-pressed', 'true');
+            state.muscle = opt.dataset.muscle || 'all';
+            applyFilters();
+          });
+        });
+
+        // فلترة المستوى
+        levelOptions.forEach(opt => {
+          opt.addEventListener('click', () => {
+            levelOptions.forEach(o => {
+              o.classList.remove('active');
+              o.setAttribute('aria-pressed', 'false');
+            });
+            opt.classList.add('active');
+            opt.setAttribute('aria-pressed', 'true');
+            state.level = opt.dataset.level || 'all';
+            applyFilters();
+          });
+        });
+
+        // تبديل الوضع الليلي
+        darkModeToggle.addEventListener('click', toggleDarkMode);
+
+        // دعم الكيبورد للعناصر القابلة للنقر
+        document.addEventListener('keydown', (e) => {
+          if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.sport-item, .filter-option')) {
+            if (e.key === ' ') e.preventDefault();
+            e.target.click();
+          }
+        });
+      });
+    </script>
+</body>
+</html>
